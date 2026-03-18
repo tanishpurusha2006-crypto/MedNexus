@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus — The intelligent hospital management platform connecting patients, doctors, and administrators seamlessly.">
+  <title>MedNexus — Smart Hospital Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+  <!-- Particle Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Decorative Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">M</div>
+      <span class="nav-title">MedNexus</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-about">About</a></li>
+      <li><a href="#" id="nav-services">Services</a></li>
+      <li><a href="#" id="nav-contact">Contact</a></li>
+      <li><a href="#" class="nav-cta" id="nav-login">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero-section">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Trusted by 500+ Hospitals Worldwide
+    </div>
+
+    <h1>
+      The Future of<br>
+      <span class="gradient-text">Hospital Management</span>
+    </h1>
+
+    <p>
+      Seamlessly connecting patients, doctors, and administrators 
+      through one intelligent platform. Experience healthcare, reimagined.
+    </p>
+
+    <!-- Role Selection Cards -->
+    <div class="role-cards">
+      <!-- Patient Card -->
+      <a href="patient-login.html" class="role-card patient" id="card-patient">
+        <div class="role-icon">🧑‍🦱</div>
+        <h3>Patient Portal</h3>
+        <p>Book appointments, view records, manage prescriptions & pay bills online.</p>
+        <span class="role-btn">
+          Enter Portal <span class="arrow">→</span>
+        </span>
+      </a>
+
+      <!-- Doctor Card -->
+      <a href="doctor-login.html" class="role-card doctor" id="card-doctor">
+        <div class="role-icon">👨‍⚕️</div>
+        <h3>Doctor Portal</h3>
+        <p>Manage patients, view schedules, write prescriptions & access lab reports.</p>
+        <span class="role-btn">
+          Enter Portal <span class="arrow">→</span>
+        </span>
+      </a>
+
+      <!-- Admin Card -->
+      <a href="admin-login.html" class="role-card admin" id="card-admin">
+        <div class="role-icon">🛡️</div>
+        <h3>Admin Portal</h3>
+        <p>Oversee operations, manage staff, monitor revenue & generate reports.</p>
+        <span class="role-btn">
+          Enter Portal <span class="arrow">→</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Features Strip -->
+    <div class="features-strip">
+      <div class="feature-item">
+        <div class="icon">🔒</div>
+        <span>HIPAA Compliant</span>
+      </div>
+      <div class="feature-item">
+        <div class="icon">⚡</div>
+        <span>Real-time Updates</span>
+      </div>
+      <div class="feature-item">
+        <div class="icon">📊</div>
+        <span>Analytics Dashboard</span>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🎫</div>
+        <span>Smart Token System</span>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🌐</div>
+        <span>24/7 Available</span>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

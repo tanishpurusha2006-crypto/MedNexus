@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus Dashboard — Your personalized hospital management command center.">
+  <title>MedNexus — Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">M</div>
+        <span>MedNexus</span>
+      </div>
+
+      <ul class="sidebar-nav" id="sidebarNav">
+        <li><a href="#" class="active" id="nav-dashboard" onclick="navigateTo('dashboard')"><span class="icon">📊</span> Dashboard</a></li>
+        <li><a href="#" id="nav-appointments" onclick="navigateTo('appointments')"><span class="icon">📅</span> Appointments</a></li>
+        <li><a href="#" id="nav-patients" onclick="navigateTo('patients')"><span class="icon">👥</span> Patients</a></li>
+        <li><a href="#" id="nav-records" onclick="navigateTo('records')"><span class="icon">📁</span> Records</a></li>
+        <li><a href="#" id="nav-prescriptions" onclick="navigateTo('prescriptions')"><span class="icon">💊</span> Prescriptions</a></li>
+        <li><a href="#" id="nav-billing" onclick="navigateTo('billing')"><span class="icon">💳</span> Billing</a></li>
+        <li><a href="#" id="nav-reports" onclick="navigateTo('reports')"><span class="icon">📈</span> Reports</a></li>
+        <li class="sidebar-divider"></li>
+        <li><a href="token-queue.html" id="nav-token-queue"><span class="icon">📡</span> Token Queue</a></li>
+        <li><a href="token-scanner.html" id="nav-qr-scanner"><span class="icon">📷</span> Token Scanner</a></li>
+        <li class="sidebar-divider"></li>
+        <li><a href="#" id="nav-settings" onclick="navigateTo('settings')"><span class="icon">⚙️</span> Settings</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="userAvatar">U</div>
+          <div class="sidebar-user-info">
+            <div class="name" id="userName">User</div>
+            <div class="role-label" id="userRole">Patient</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()" id="logoutBtn" style="margin-top: 12px;">
+          🚪 Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <div class="dash-header">
+        <h1 id="dashGreeting">Welcome back</h1>
+        <div class="date-badge" id="dateBadge">Today</div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-cards" id="statCards">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <!-- Content Grid -->
+      <div class="dash-grid">
+        <!-- Table Section -->
+        <div class="dash-card">
+          <h3 id="tableTitle">📋 Overview</h3>
+          <table class="data-table" id="dataTable">
+            <!-- Rendered by script.js -->
+          </table>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="dash-card">
+          <h3>🔔 Recent Activity</h3>
+          <ul class="activity-list" id="activityList">
+            <!-- Rendered by script.js -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Appointments ============ -->
+      <div class="section-page" id="section-appointments" style="display:none;">
+        <div class="section-header-row">
+          <h2>📅 Appointments</h2>
+          <button class="section-action-btn" onclick="showToast('New appointment form coming soon!','📅')">+ New Appointment</button>
+        </div>
+        <div class="section-filters">
+          <button class="filter-pill active" onclick="filterPill(this)">All</button>
+          <button class="filter-pill" onclick="filterPill(this)">Upcoming</button>
+          <button class="filter-pill" onclick="filterPill(this)">Completed</button>
+          <button class="filter-pill" onclick="filterPill(this)">Cancelled</button>
+        </div>
+        <div class="dash-card">
+          <table class="data-table section-table" id="appointmentsTable">
+            <!-- Rendered by script.js -->
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Patients ============ -->
+      <div class="section-page" id="section-patients" style="display:none;">
+        <div class="section-header-row">
+          <h2>👥 Patients</h2>
+          <div class="section-search">
+            <input type="text" placeholder="Search patients..." class="section-search-input" id="patientSearchInput" oninput="filterPatients(this.value)">
+          </div>
+        </div>
+        <div class="patients-grid" id="patientsGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Records ============ -->
+      <div class="section-page" id="section-records" style="display:none;">
+        <div class="section-header-row">
+          <h2>📁 Medical Records</h2>
+          <button class="section-action-btn" onclick="showToast('Upload feature coming soon!','📁')">⬆ Upload Record</button>
+        </div>
+        <div class="section-filters">
+          <button class="filter-pill active" onclick="filterPill(this)">All</button>
+          <button class="filter-pill" onclick="filterPill(this)">Lab Reports</button>
+          <button class="filter-pill" onclick="filterPill(this)">Imaging</button>
+          <button class="filter-pill" onclick="filterPill(this)">Prescriptions</button>
+          <button class="filter-pill" onclick="filterPill(this)">Discharge</button>
+        </div>
+        <div class="records-list" id="recordsList">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Prescriptions ============ -->
+      <div class="section-page" id="section-prescriptions" style="display:none;">
+        <div class="section-header-row">
+          <h2>💊 Prescriptions</h2>
+          <button class="section-action-btn" onclick="showToast('New prescription form coming soon!','💊')">+ New Prescription</button>
+        </div>
+        <div class="section-filters">
+          <button class="filter-pill active" onclick="filterPill(this)">All</button>
+          <button class="filter-pill" onclick="filterPill(this)">Active</button>
+          <button class="filter-pill" onclick="filterPill(this)">Completed</button>
+          <button class="filter-pill" onclick="filterPill(this)">Refill Due</button>
+        </div>
+        <div class="prescriptions-list" id="prescriptionsList">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Billing ============ -->
+      <div class="section-page" id="section-billing" style="display:none;">
+        <div class="section-header-row">
+          <h2>💳 Billing & Payments</h2>
+          <button class="section-action-btn" onclick="showToast('Payment portal coming soon!','💳')">💵 Make Payment</button>
+        </div>
+        <div class="billing-summary" id="billingSummary">
+          <!-- Rendered by script.js -->
+        </div>
+        <div class="dash-card">
+          <h3>📄 Recent Invoices</h3>
+          <table class="data-table section-table" id="billingTable">
+            <!-- Rendered by script.js -->
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Reports ============ -->
+      <div class="section-page" id="section-reports" style="display:none;">
+        <div class="section-header-row">
+          <h2>📈 Reports & Analytics</h2>
+          <button class="section-action-btn" onclick="showToast('Export feature coming soon!','📈')">⬇ Export PDF</button>
+        </div>
+        <div class="reports-stats" id="reportsStats">
+          <!-- Rendered by script.js -->
+        </div>
+        <div class="reports-grid" id="reportsGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- ============ SECTION: Settings ============ -->
+      <div class="section-page" id="section-settings" style="display:none;">
+        <div class="section-header-row">
+          <h2>⚙️ Settings</h2>
+        </div>
+        <div class="settings-grid" id="settingsGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- Token Section (shown when "My Token" is clicked) -->
+      <div class="dash-token-section" id="tokenSection" style="display:none;">
+        <div class="dash-card token-main-card">
+          <div class="token-header-row">
+            <h3>🎫 My Token</h3>
+            <button class="token-generate-btn" id="generateTokenBtn" onclick="generateNewToken()">+ Get Token</button>
+          </div>
+          <div class="token-content" id="tokenContent">
+            <div class="token-empty-state" id="tokenEmptyState">
+              <div class="token-empty-icon">🎫</div>
+              <h3>No Active Token</h3>
+              <p>Click "Get Token" to join the queue and receive your token with QR code.</p>
+            </div>
+            <div class="token-active" id="tokenActive" style="display:none;">
+              <div class="token-display">
+                <div class="token-number-large" id="myTokenNumber">MN-001</div>
+                <div class="token-status-label" id="myTokenStatus">Waiting</div>
+              </div>
+              <div class="token-qr-container" id="tokenQRCode"></div>
+              <div class="token-details">
+                <div class="token-detail-row">
+                  <span>Department</span>
+                  <span id="myTokenDept">General</span>
+                </div>
+                <div class="token-detail-row">
+                  <span>Doctor</span>
+                  <span id="myTokenDoctor">Dr. Smith</span>
+                </div>
+                <div class="token-detail-row">
+                  <span>Position in Queue</span>
+                  <span id="myTokenPosition">#1</span>
+                </div>
+                <div class="token-detail-row">
+                  <span>Est. Wait Time</span>
+                  <span id="myTokenWait">~10 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor/Admin: Queue Management -->
+        <div class="dash-card token-queue-card" id="tokenQueueCard" style="display:none;">
+          <div class="token-header-row">
+            <h3>📋 Patient Queue</h3>
+            <button class="token-next-btn" id="nextPatientBtn" onclick="callNextPatient()">▶ Next Patient</button>
+          </div>
+          <div class="token-queue-list" id="dashQueueList">
+            <div class="tq-empty-state">No patients in queue</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

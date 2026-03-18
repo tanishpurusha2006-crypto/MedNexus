@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus QR Scanner — Scan patient QR codes for quick check-in at reception.">
+  <title>MedNexus — QR Scanner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="scanner-page">
+    <!-- Header -->
+    <div class="scanner-header">
+      <a href="dashboard.html" class="login-back" id="scanner-back">← Back to Dashboard</a>
+      <h1>📷 QR Check-In Scanner</h1>
+      <p class="subtitle">Scan patient QR code or enter token manually</p>
+    </div>
+
+    <div class="scanner-body">
+      <!-- Scanner Column -->
+      <div class="scanner-cam-section">
+        <div class="scanner-viewport">
+          <div id="qr-reader" class="qr-reader-box"></div>
+          <div class="scanner-overlay" id="scannerOverlay">
+            <div class="scanner-crosshair"></div>
+            <p>Position QR code within the frame</p>
+          </div>
+        </div>
+        <div class="scanner-controls">
+          <button class="scanner-btn start" id="startScanBtn" onclick="startQRScanner()">
+            📷 Start Scanner
+          </button>
+          <button class="scanner-btn stop" id="stopScanBtn" onclick="stopQRScanner()" style="display:none;">
+            ⏹ Stop Scanner
+          </button>
+        </div>
+
+        <!-- Manual Entry -->
+        <div class="scanner-manual">
+          <div class="login-divider">or enter manually</div>
+          <div class="manual-entry-row">
+            <input type="text" id="manualTokenInput" placeholder="e.g. MN-001" class="manual-input">
+            <button class="scanner-btn checkin" onclick="manualCheckIn()">Check In</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Column -->
+      <div class="scanner-result-section">
+        <div class="scanner-result-card" id="scanResultCard">
+          <div class="scan-empty-state" id="scanEmptyState">
+            <div class="scan-empty-icon">📡</div>
+            <h3>Waiting for Scan</h3>
+            <p>Scan a patient's QR code to see their details here</p>
+          </div>
+
+          <div class="scan-success" id="scanSuccess" style="display:none;">
+            <div class="scan-success-icon">✅</div>
+            <h3>Patient Found</h3>
+            <div class="scan-patient-details">
+              <div class="scan-detail">
+                <span class="scan-label">Token</span>
+                <span class="scan-value" id="scanToken">—</span>
+              </div>
+              <div class="scan-detail">
+                <span class="scan-label">Patient</span>
+                <span class="scan-value" id="scanPatient">—</span>
+              </div>
+              <div class="scan-detail">
+                <span class="scan-label">Department</span>
+                <span class="scan-value" id="scanDept">—</span>
+              </div>
+              <div class="scan-detail">
+                <span class="scan-label">Doctor</span>
+                <span class="scan-value" id="scanDoctor">—</span>
+              </div>
+              <div class="scan-detail">
+                <span class="scan-label">Status</span>
+                <span class="scan-value" id="scanStatus">—</span>
+              </div>
+            </div>
+            <button class="scanner-btn confirm-checkin" id="confirmCheckinBtn" onclick="confirmCheckIn()">
+              ✓ Confirm Check-In
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Check-ins -->
+        <div class="scanner-recent">
+          <h3>🕐 Recent Check-ins</h3>
+          <ul class="recent-checkins-list" id="recentCheckins">
+            <li class="no-recent">No check-ins yet today</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

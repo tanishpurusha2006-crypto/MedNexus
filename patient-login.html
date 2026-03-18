@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus Patient Portal — Book appointments, access medical records, and manage your healthcare journey.">
+  <title>MedNexus — Patient Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🦱</text></svg>">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="login-page patient">
+    <!-- Left — Illustration -->
+    <div class="login-left">
+      <div class="orb orb-1" style="background: #06b6d4;"></div>
+      <div class="orb orb-2" style="background: #22d3ee;"></div>
+
+      <div class="login-illustration">
+        <span class="big-icon">🧑‍🦱</span>
+        <h2>Patient Portal</h2>
+        <p>Your health journey, simplified. Access everything you need in one place.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> Book & manage appointments</li>
+          <li><span class="check">✓</span> View medical records & lab results</li>
+          <li><span class="check">✓</span> Manage prescriptions & refills</li>
+          <li><span class="check">✓</span> Pay bills & insurance claims</li>
+          <li><span class="check">✓</span> Chat with your doctor</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right — Login Form -->
+    <div class="login-right">
+      <div class="login-form-container">
+        <a href="index.html" class="login-back" id="back-home">← Back to Home</a>
+        
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Sign in to your patient account</p>
+
+        <form id="loginForm" data-role="patient">
+          <div class="form-group">
+            <label for="patient-email">Email or Patient ID</label>
+            <input type="email" id="patient-email" placeholder="you@email.com" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="patient-password">Password</label>
+            <input type="password" id="patient-password" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+
+          <div class="form-options">
+            <label>
+              <input type="checkbox" id="patient-remember"> Remember me
+            </label>
+            <a href="#" id="patient-forgot">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="login-submit" id="patient-submit">
+            Sign In <span class="arrow">→</span>
+          </button>
+        </form>
+
+        <div class="login-divider">or continue with</div>
+
+        <p class="signup-link">
+          Don't have an account? <a href="#" id="patient-register">Register here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

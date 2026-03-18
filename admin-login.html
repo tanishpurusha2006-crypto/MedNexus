@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus Admin Portal — Manage hospital operations, staff, finances, and system-wide settings.">
+  <title>MedNexus — Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="login-page admin">
+    <!-- Left — Illustration -->
+    <div class="login-left">
+      <div class="orb orb-1" style="background: #f59e0b;"></div>
+      <div class="orb orb-2" style="background: #fbbf24;"></div>
+
+      <div class="login-illustration">
+        <span class="big-icon">🛡️</span>
+        <h2>Admin Portal</h2>
+        <p>Full control over hospital operations. Manage everything from one dashboard.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> Manage doctors & staff</li>
+          <li><span class="check">✓</span> Monitor hospital revenue</li>
+          <li><span class="check">✓</span> Oversee bed & resource allocation</li>
+          <li><span class="check">✓</span> Generate operational reports</li>
+          <li><span class="check">✓</span> System-wide configuration</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right — Login Form -->
+    <div class="login-right">
+      <div class="login-form-container">
+        <a href="index.html" class="login-back" id="back-home">← Back to Home</a>
+        
+        <h2>Admin Access 🔐</h2>
+        <p class="subtitle">Restricted area — authorized personnel only</p>
+
+        <form id="loginForm" data-role="admin">
+          <div class="form-group">
+            <label for="admin-email">Admin Email</label>
+            <input type="email" id="admin-email" placeholder="admin@mednexus.com" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" placeholder="Enter admin password" autocomplete="current-password">
+          </div>
+
+          <div class="form-group">
+            <label for="admin-key">Security Key</label>
+            <input type="password" id="admin-key" placeholder="Enter 2FA security key">
+          </div>
+
+          <div class="form-options">
+            <label>
+              <input type="checkbox" id="admin-remember"> Trust this device
+            </label>
+            <a href="#" id="admin-forgot">Reset credentials</a>
+          </div>
+
+          <button type="submit" class="login-submit" id="admin-submit">
+            Authenticate <span class="arrow">→</span>
+          </button>
+        </form>
+
+        <div class="login-divider">security notice</div>
+
+        <p class="signup-link">
+          All login attempts are <a href="#" id="admin-audit">monitored & logged</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

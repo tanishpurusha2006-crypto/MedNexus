@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedNexus Live Token Queue — Real-time patient queue display for hospital screens.">
+  <title>MedNexus — Live Token Queue</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="token-queue-page">
+    <!-- Header -->
+    <div class="tq-header">
+      <div class="tq-brand">
+        <div class="tq-logo">M</div>
+        <span>MedNexus</span>
+      </div>
+      <div class="tq-live-badge">
+        <span class="live-dot"></span>
+        LIVE QUEUE
+      </div>
+      <div class="tq-clock" id="tqClock">--:--</div>
+    </div>
+
+    <!-- Main Display -->
+    <div class="tq-body">
+      <!-- Now Serving -->
+      <div class="tq-now-serving">
+        <div class="tq-ns-label">Now Serving</div>
+        <div class="tq-ns-token" id="nowServingToken">---</div>
+        <div class="tq-ns-info" id="nowServingInfo">
+          <span class="tq-ns-patient" id="nowServingPatient">Waiting for patients...</span>
+          <span class="tq-ns-dept" id="nowServingDept"></span>
+        </div>
+        <div class="tq-ns-ring"></div>
+        <div class="tq-ns-ring tq-ns-ring-2"></div>
+      </div>
+
+      <!-- Upcoming Queue -->
+      <div class="tq-upcoming">
+        <h3>📋 Upcoming</h3>
+        <div class="tq-queue-list" id="tqQueueList">
+          <div class="tq-empty-state">No patients in queue</div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="tq-stats">
+          <div class="tq-stat">
+            <div class="tq-stat-value" id="tqTotalWaiting">0</div>
+            <div class="tq-stat-label">Waiting</div>
+          </div>
+          <div class="tq-stat">
+            <div class="tq-stat-value" id="tqAvgWait">0 min</div>
+            <div class="tq-stat-label">Avg Wait</div>
+          </div>
+          <div class="tq-stat">
+            <div class="tq-stat-value" id="tqServedToday">0</div>
+            <div class="tq-stat-label">Served Today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
